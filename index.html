@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Marie's 90-Day Journey — Finary Growth Loop 2</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --surface: #161a22;
+    --surface-2: #1e2430;
+    --border: #262d3b;
+    --text: #e8ecf4;
+    --muted: #8a94a8;
+    --accent: #c9f066;
+    --email: #6aa6ff;
+    --push: #ffa15c;
+    --inapp: #c792ff;
+    --goal: #c9f066;
+    --fr: #f4f6fb;
+    --en: #a3adc2;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 56px 24px 96px; }
+  header { margin-bottom: 48px; }
+  .eyebrow { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  h1 { font-size: 38px; line-height: 1.15; margin: 10px 0 14px; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 16px; max-width: 720px; line-height: 1.55; }
+  .persona { display: flex; gap: 14px; margin-top: 26px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+  .avatar { flex: 0 0 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, #c9f066, #6aa6ff); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #0f1115; font-size: 18px; }
+  .persona-body { font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .persona-body strong { color: var(--text); }
+
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 20px; font-size: 12px; color: var(--muted); }
+  .legend .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot.email { background: var(--email); }
+  .dot.push { background: var(--push); }
+  .dot.inapp { background: var(--inapp); }
+
+  /* Timeline */
+  .timeline { position: relative; margin-top: 48px; padding-left: 110px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 78px; top: 16px; bottom: 16px;
+    width: 2px; background: linear-gradient(180deg, var(--email), var(--push) 30%, var(--inapp) 60%, var(--accent));
+    border-radius: 2px;
+  }
+  .event { position: relative; margin-bottom: 28px; }
+  .event:last-child { margin-bottom: 0; }
+
+  .day-badge {
+    position: absolute; left: -110px; top: 12px; width: 78px; text-align: center;
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 6px; font-weight: 700;
+  }
+  .day-badge .label { display: block; font-size: 10px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+  .day-badge .num { display: block; font-size: 22px; color: var(--accent); line-height: 1.1; margin-top: 2px; }
+  .event::before {
+    content: ""; position: absolute; left: -32px; top: 24px; width: 14px; height: 14px;
+    border-radius: 50%; background: var(--bg); border: 3px solid var(--accent);
+    box-shadow: 0 0 0 4px rgba(201,240,102,0.12);
+  }
+  .event.email::before { border-color: var(--email); box-shadow: 0 0 0 4px rgba(106,166,255,0.12); }
+  .event.push::before { border-color: var(--push); box-shadow: 0 0 0 4px rgba(255,161,92,0.12); }
+  .event.inapp::before { border-color: var(--inapp); box-shadow: 0 0 0 4px rgba(199,146,255,0.12); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 22px 24px; box-shadow: 0 1px 0 rgba(255,255,255,0.02) inset;
+  }
+  .card-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .channel {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px;
+    border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .channel.email { background: rgba(106,166,255,0.12); color: var(--email); border: 1px solid rgba(106,166,255,0.3); }
+  .channel.push { background: rgba(255,161,92,0.12); color: var(--push); border: 1px solid rgba(255,161,92,0.3); }
+  .channel.inapp { background: rgba(199,146,255,0.12); color: var(--inapp); border: 1px solid rgba(199,146,255,0.3); }
+  .title { font-size: 17px; font-weight: 600; color: var(--text); }
+
+  .goal {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 12px 14px; margin-bottom: 16px;
+    background: rgba(201,240,102,0.06); border: 1px solid rgba(201,240,102,0.22);
+    border-radius: 10px;
+  }
+  .goal-label {
+    flex: 0 0 auto; font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--goal); padding-top: 1px;
+  }
+  .goal-text { font-size: 13.5px; color: var(--text); line-height: 1.5; }
+
+  .message { border-left: 3px solid var(--border); padding: 4px 0 4px 14px; margin: 10px 0; }
+  .message.fr { border-left-color: var(--accent); }
+  .message.en { border-left-color: var(--border); }
+  .lang {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 4px; display: block;
+  }
+  .message.fr .lang { color: var(--accent); }
+  .body { font-size: 14px; line-height: 1.6; color: var(--text); }
+  .message.en .body { color: var(--en); }
+  .body .subj { display: block; font-weight: 600; margin-bottom: 4px; }
+
+  .action {
+    margin-top: 14px; padding: 11px 14px; font-size: 13px; color: var(--muted);
+    background: var(--surface-2); border-radius: 10px; line-height: 1.5;
+    border: 1px dashed var(--border);
+  }
+  .action::before { content: "→ "; color: var(--accent); font-weight: 700; }
+
+  footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); line-height: 1.6; }
+  footer strong { color: var(--text); }
+
+  @media (max-width: 720px) {
+    .timeline { padding-left: 70px; }
+    .timeline::before { left: 38px; }
+    .day-badge { left: -70px; width: 58px; padding: 8px 4px; }
+    .day-badge .num { font-size: 18px; }
+    .event::before { left: -32px; }
+    h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Finary · Growth Loop 2 · User Journey Map</div>
+    <h1>Marie's 90-Day Journey<br/>Free Plan User → Funded PEA Holder</h1>
+    <p class="sub">Ten personalized touchpoints across email, push, and in-app — orchestrated by behavioral triggers on Marie's real financial data. Every message is quantified in euros and tied to a one-click action.</p>
+
+    <div class="persona">
+      <div class="avatar">M</div>
+      <div class="persona-body">
+        <strong>Marie, 29</strong> · Marketing manager, Lyon · Free plan (2 months)<br/>
+        Connected accounts: Boursorama checking €2,400 · Livret A €11,800 · inactive Fortuneo PEA €6,300 · crypto €1,200 · monthly salary deposit · <strong>Total net worth: €21,700</strong>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span class="chip"><span class="dot email"></span> Email</span>
+      <span class="chip"><span class="dot push"></span> Push notification</span>
+      <span class="chip"><span class="dot inapp"></span> In-app prompt</span>
+    </div>
+  </header>
+
+  <div class="timeline">
+
+    <!-- DAY 1 -->
+    <div class="event email">
+      <div class="day-badge"><span class="label">Day</span><span class="num">1</span></div>
+      <div class="card">
+        <div class="card-head">
+          <span class="channel email">Email</span>
+          <span class="title">Welcome insight — personalized baseline</span>
+        </div>
+        <div class="goal">
+          <span class="goal-label">Goal</span>
+          <span class="goal-text">Establish trust and anchor Marie to her real net worth. Plant the "we can help you optimize this" frame without asking for anything yet.</span>
+        </div>
+        <div class="message fr">
+          <span class="lang">FR</span>
+          <div class="body">
+            <span class="subj">Subject: Marie, ton patrimoine total : 21 700€ 🎯</span>
+            Tu viens de connecter tes comptes. Bonne nouvelle : tu es déjà dans le top 35% des Français de ton âge pour ton patrimoine. Voici ce qu'on voit dans tes chiffres — et 3 pistes simples pour l'optimiser sans prendre de risque.
+          </div>
+        </div>
+        <div class="message en">
+          <span class="lang">EN</span>
+          <div class="body">
+            <span class="subj">Subject: Marie, your total net worth: €21,700 🎯</span>
+            You just connected your accounts. Good news: you're already in the top 35% of French people your age for net worth. Here's what we see in your numbers — and 3 simple ways to optimize without taking on risk.
+          </div>
+        </div>
+        <div class="action">Dashboard screenshot, best-performing asset highlighted, first optimization suggestion.</div>
+      </div>
+    </div>
+
+    <!-- DAY 3 -->
+    <div class="event push">
+      <div class="day-badge"><span class="label">Day</span><span class="num">3</span></div>
+      <div class="card">
+        <div class="card-head">
+          <span class="channel push">Push</span>
+          <span class="title">Cash drag alert</span>
+        </div>
+        <div class="goal">
+          <span class="goal-label">Goal</span>
+          <span class="goal-text">Trigger loss aversion. Reframe idle Livret A cash as a quantified opportunity cost (€470/year) to create mild dissatisfaction with the status quo.</span>
+        </div>
+        <div class="message fr">
+          <span class="lang">FR</span>
+          <div class="body">💤 11 800€ dorment sur ton Livret A à 3%. Sur un ETF Monde diversifié, tu viserais 7%/an. Ça ferait +470€/an. Découvrir →</div>
+        </div>
+        <div class="message en">
+          <span class="lang">EN</span>
+          <div class="body">💤 €11,800 is sitting idle in your Livret A at 3%. In a diversified World ETF, you'd target 7%/year. That's +€470/year. Discover →</div>
+        </div>
+        <div class="action">Tap lands on a Predict simulation showing the compounded difference over 10 years (+€5,400 at the same deposit rate).</div>
+      </div>
+    </div>
+
+    <!-- DAY 7 -->
+    <div class="event email">
+      <div class="day-badge"><span class="label">Day</span><span class="num">7</span></div>
+      <div class="card">
+        <div class="card-head">
+          <span class="channel email">Email</span>
+          <span class="title">Fee Scanner result</span>
+        </div>
+        <div class="goal">
+          <span class="goal-label">Goal</span>
+          <span class="goal-text">Expose hidden costs at her current broker. Position Finary as the cheaper alternative with concrete peer savings (€180/yr) — no abstract claims.</span>
+        </div>
+        <div class="message fr">
+          <span class="lang">FR</span>
+          <div class="body">
+            <span class="subj">Subject: 🔍 On a trouvé 32€ de frais cachés sur ton PEA Fortuneo</span>
+            Ton PEA chez Fortuneo t'a coûté 32€ de frais au dernier trimestre. Les utilisateurs Finary ayant transféré leur PEA ont économisé en moyenne 180€ la première année.<br/><br/>
+            CTA: <em>"Voir le comparatif complet PEA."</em>
+          </div>
+        </div>
+        <div class="message en">
+          <span class="lang">EN</span>
+          <div class="body">
+            <span class="subj">Subject: 🔍 We found €32 in hidden fees on your Fortuneo PEA</span>
+            Your PEA at Fortuneo cost you €32 in fees last quarter. Finary users who transferred their PEA saved an average of €180 in the first year.<br/><br/>
+            CTA: <em>"See the full PEA comparison."</em>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 14 -->
+    <div class="event inapp">
+      <div class="day-badge"><span class="label">Day</span><span class="num">14</span></div>
+      <div class="card">
+        <div class="card-head">
+          <span class="channel inapp">In-app</span>
+          <span class="title">Diversification Score intervention</span>
+        </div>
+        <div class="goal">
+          <span class="goal-label">Goal</span>
+          <span class="goal-text">Reframe Marie's cash-heavy allocation as a performance gap she can fix today. Surface a frictionless "simulate" path at the exact moment she opens the app.</span>
+        </div>
+        <div class="message fr">
+          <span class="lang">FR</span>
+          <div class="body">
+            <span class="subj">Ton Score de diversification : 3,2 / 10</span>
+            78% de ton patrimoine est en cash. C'est défensif, mais tu rates probablement ~1 500€/an de performance potentielle. Voici 3 ETF éligibles PEA pour équilibrer ton allocation — sans risque excessif.
+          </div>
+        </div>
+        <div class="message en">
+          <span class="lang">EN</span>
+          <div class="body">
+            <span class="subj">Your diversification score: 3.2 / 10</span>
+            78% of your net worth is in cash. Defensive, but you're likely missing ~€1,500/year in potential returns. Here are 3 PEA-eligible ETFs to rebalance your allocation — without excessive risk.
+          </div>
+        </div>
+        <div class="action">Three tappable ETF suggestions with a one-click <em>"Simuler un investissement"</em> / <em>"Simulate an investment"</em> flow.</div>
+      </div>
+    </div>
+
+    <!-- DAY 21 -->
+    <div class="event push">
+      <div class="day-badge"><span class="label">Day</span><span class="num">21</span></div>
+      <div class="card">
+        <div class="card-head">
+          <span class="channel push">Push</span>
+          <span class="title">Tax season contextual trigger</span>
+        </div>
+        <div class="goal">
+          <span class="goal-label">Goal</span>
+          <span class="goal-text">Use a calendar-driven deadline (tax filing) plus fiscal history preservation to convert the Fortuneo PEA transfer — the highest-value single action.</span>
+        </div>
+        <div class="message fr">
+          <span class="lang">FR</span>
+          <div class="body">📅 Déclaration d'impôts dans 6 semaines. Tes dividendes PEA seront exonérés après 5 ans. Ton PEA Fortuneo a déjà 3 ans — transfère-le sur Finary et tu gardes l'antériorité fiscale.</div>
+        </div>
+        <div class="message en">
+          <span class="lang">EN</span>
+          <div class="body">📅 Tax filing in 6 weeks. Your PEA dividends become tax-exempt after 5 years. Your Fortuneo PEA is already 3 years old — transfer it to Finary and keep the fiscal history.</div>
+        </div>
+        <div class="action">Tap → transfer flow with step-by-step checklist and a <em>"What you save in taxes"</em> calculator.</div>
+      </div>
+    </div>
+
+    <!-- DAY 30 -->
+    <div class="event email">
+      <div class="day-badge"><span class="label">Day</span><span class="num">30</span></div>
+      <div class="card">
+        <div class="card-head">
+          <span class="channel email">Email</span>
+          <span class="title">First monthly recap — virality layer</span>
+        </div>
+        <div class="goal">
+          <span class="goal-label">Goal</span>
+          <span class="goal-text">Reinforce Finary as her monthly wealth dashboard habit. Convert "saved but not invested" into DCA activation and create a shareable asset for organic acquisition.</span>
+        </div>
+        <div class="message fr">
+          <span class="lang">FR</span>
+          <div class="body">
+            <span class="subj">Subject: 📊 Ton mois en chiffres, Marie</span>
+            Patrimoine ce mois : <strong>+1,8%</strong><br/>
+            Meilleur actif : <strong>ETH +12%</strong><br/>
+            Frais payés : <strong>11€</strong><br/>
+            Cash ajouté : <strong>+600€ sur Livret A</strong><br/>
+            Score diversification : <strong>3,2 / 10</strong> (inchangé)<br/><br/>
+            Notre recommandation ce mois : tu as mis 600€ de côté mais 0€ investi. Avec un DCA automatique de 200€/mois sur Finary PEA, tu commences à faire travailler ton épargne — sans y penser.
+          </div>
+        </div>
+        <div class="message en">
+          <span class="lang">EN</span>
+          <div class="body">
+            <span class="subj">Subject: 📊 Your month in numbers, Marie</span>
+            Net worth this month: <strong>+1.8%</strong><br/>
+            Best asset: <strong>ETH +12%</strong><br/>
+            Fees paid: <strong>€11</strong><br/>
+            Cash added: <strong>+€600 on Livret A</strong><br/>
+            Diversification score: <strong>3.2 / 10</strong> (unchanged)<br/><br/>
+            Our recommendation this month: you set aside €600 but invested €0. With an automatic €200/month DCA on Finary PEA, you start putting your savings to work — without thinking about it.
+          </div>
+        </div>
+        <div class="action">Two CTAs: <em>"Automate €200/month in 2 clicks"</em> and <em>"Share my month"</em> — generates an Instagram/X-ready story card.</div>
+      </div>
+    </div>
+
+    <!-- DAY 45 -->
+    <div class="event push">
+      <div class="day-badge"><span class="label">Day</span><span class="num">45</span></div>
+      <div class="card">
+        <div class="card-head">
+          <span class="channel push">Push</span>
+          <span class="title">Peer social proof</span>
+        </div>
+        <div class="goal">
+          <span class="goal-label">Goal</span>
+          <span class="goal-text">Break inertia using peer comparison with the smallest possible commitment (€50, no lock-in). Remove the "I don't know how much to start with" objection.</span>
+        </div>
+        <div class="message fr">
+          <span class="lang">FR</span>
+          <div class="body">👥 Les utilisateurs Finary de ton âge investissent en moyenne 280€/mois via PEA. Toi : 0€. Commence avec 50€, c'est gratuit et sans engagement.</div>
+        </div>
+        <div class="message en">
+          <span class="lang">EN</span>
+          <div class="body">👥 Finary users your age invest an average of €280/month via PEA. You: €0. Start with €50 — it's free, no commitment.</div>
+        </div>
+        <div class="action">Tap → one-click DCA setup prefilled with €50/month on MSCI World ETF.</div>
+      </div>
+    </div>
+
+    <!-- DAY 60 -->
+    <div class="event email">
+      <div class="day-badge"><span class="label">Day</span><span class="num">60</span></div>
+      <div class="card">
+        <div class="card-head">
+          <span class="channel email">Email</span>
+          <span class="title">Predict simulator — personalized retirement gap</span>
+        </div>
+        <div class="goal">
+          <span class="goal-label">Goal</span>
+          <span class="goal-text">Make long-term stakes tangible with a personal number (€180K gap). Use a peer testimonial to convert abstract future benefit into social permission to act.</span>
+        </div>
+        <div class="message fr">
+          <span class="lang">FR</span>
+          <div class="body">
+            <span class="subj">Subject: À ton rythme actuel, tu auras 240 000€ à 65 ans. Tu peux faire mieux.</span>
+            Avec 150€/mois en DCA, ta trajectoire grimpe à <strong>420 000€</strong> à la retraite.<br/><br/>
+            Un utilisateur Finary de ton âge a activé ce DCA il y a 2 ans. Son patrimoine a progressé de +18% sur la période. Voici son témoignage →
+          </div>
+        </div>
+        <div class="message en">
+          <span class="lang">EN</span>
+          <div class="body">
+            <span class="subj">Subject: At your current pace, you'll have €240,000 at 65. You can do better.</span>
+            With €150/month in DCA, your trajectory climbs to <strong>€420,000</strong> at retirement.<br/><br/>
+            A Finary user your age activated this DCA 2 years ago. Their portfolio grew +18% over the period. Here's their testimonial →
+          </div>
+        </div>
+        <div class="action">CTA: <em>"Simulate my trajectory."</em></div>
+      </div>
+    </div>
+
+    <!-- DAY 75 -->
+    <div class="event inapp">
+      <div class="day-badge"><span class="label">Day</span><span class="num">75</span></div>
+      <div class="card">
+        <div class="card-head">
+          <span class="channel inapp">In-app</span>
+          <span class="title">Frictionless first investment</span>
+        </div>
+        <div class="goal">
+          <span class="goal-label">Goal</span>
+          <span class="goal-text">Close the intent gap at peak readiness. Remove every remaining objection: small amount, reversible, zero fees, under 30 seconds.</span>
+        </div>
+        <div class="message fr">
+          <span class="lang">FR</span>
+          <div class="body">
+            <span class="subj">🎯 Prêt à démarrer ?</span>
+            Premier investissement de 50€ — tu peux arrêter à tout moment. Zéro frais ce mois-ci pour ton premier DCA.
+          </div>
+        </div>
+        <div class="message en">
+          <span class="lang">EN</span>
+          <div class="body">
+            <span class="subj">🎯 Ready to start?</span>
+            First investment of €50 — you can stop anytime. Zero fees this month for your first DCA.
+          </div>
+        </div>
+        <div class="action">One tap initiates a €50 purchase of MSCI World ETF. Flow completion: under 30 seconds.</div>
+      </div>
+    </div>
+
+    <!-- DAY 90 -->
+    <div class="event push">
+      <div class="day-badge"><span class="label">Day</span><span class="num">90</span></div>
+      <div class="card">
+        <div class="card-head">
+          <span class="channel push">Push</span>
+          <span class="title">Monthly recap + social share — viral moment</span>
+        </div>
+        <div class="goal">
+          <span class="goal-label">Goal</span>
+          <span class="goal-text">Celebrate the milestone to deepen identity as "an investor." Trigger organic sharing that generates free signups via Marie's social graph — closing the loop back to acquisition.</span>
+        </div>
+        <div class="message fr">
+          <span class="lang">FR</span>
+          <div class="body">📱 Ton récap Finary de mai : +2,3% de patrimoine, 1er DCA activé, +47€ générés. Partage ta perf →</div>
+        </div>
+        <div class="message en">
+          <span class="lang">EN</span>
+          <div class="body">📱 Your Finary May recap: +2.3% net worth, 1st DCA activated, +€47 generated. Share your performance →</div>
+        </div>
+        <div class="action">Tap → shareable story card. Marie posts it on Instagram. A friend sees it, clicks Finary's bio link, starts the same journey.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <strong>Outcome at Day 90.</strong> Marie has transferred her Fortuneo PEA to Finary, activated a €100/month DCA on MSCI World, and shared her monthly recap publicly. The loop ran autonomously. Total marketing touches: 10. Total human intervention: 0. Attributable 3-year LTV: €66 minimum, climbing to €322+ on Plus upgrade. And her shared recap is doing free acquisition work in the background.
+  </footer>
+</div>
+</body>
+</html>
